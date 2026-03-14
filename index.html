@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Leo's Spread</title>
+	<link rel="stylesheet" href="cssspread.css">
+</head>
+
+<body>
+	<div class="header">
+		<select id="spreadselect" onchange="showLayout()">
+		</select>
+		<div class="manualbox hidden">
+			<input id="manual-input" type="number" class="headerinput" min="1"max="85"placeholder="Số lá (1–85)"/>
+			<button id="manual" class="headerinput">SET</button>
+		</div>
+		<div class="actionbox hidden">
+			<button id="draw" class="headerinput">DRAW</button>
+			<button id="clear" class="headerinput">NEW</button>
+		</div>
+	</div>
+	<div class="container">
+		<div id="card-wrapper" class="spreadimg"></div>
+		<div class="spreadinfo">
+			<div class="title"></div>
+			<div class="details"></div>
+			<div class="result"></div>
+		</div>
+	</div>
+<script src="spread.js"></script>	
+<script>
+
+	let numberOfData = []; // Mảng lưu các giá trị random {a, b}
+	let usedValues = new Set(); // Tập hợp lưu các giá trị a đã được sử dụng
+	let spreadcount = 0; // Tập hợp lưu các giá trị a đã được sử dụng
+	let currentDraw = 1; // Tập hợp lưu các giá trị a đã được sử dụng
+	let currentSpread = null; // Tập hợp lưu các giá trị a đã được sử dụng
+	let tempResult = ""; // lưu tạm inner html
+
+		
+	//End Data		
+	function showLayout() {
+		document.getElementById('clear').disabled = true;
+		document.getElementById('draw').disabled = false;
+
+		const select = document.getElementById("spreadselect");
+		const value = select.value;
+		const data = Spreaddata.find(item => item.Snum === value);
+		if (!data) return;
+		
+		if (value === "s0") {
+			document.querySelector("#spreadselect").classList.add("hidden");
+			document.querySelector(".manualbox").classList.remove("hidden");
+
+			document.getElementById('manual').addEventListener('click', () => {
+				const input = document.getElementById('manual-input');
+				let count = parseInt(input.value);
+
+				if (isNaN(count) || count < 1) count = 1;
+				if (count > 85) count = 85;
+
+				const manualData = Spreaddata.find(item => item.Snum === 's0');
+				if (manualData) manualData.cnum = count;
+				spreadcount = manualData.cnum;
+
+				const resultDiv = document.querySelector(".result");
+				resultDiv.innerHTML = "";
+
+				// render nút Apply ngay trước loạt textarea
+				const applyBtn = document.createElement("button");
+				applyBtn.id = "sapl";
+				applyBtn.textContent = "Apply";
+				resultDiv.appendChild(applyBtn);
+				document.querySelector(".title").textContent = data.title;
+				document.querySelector(".details").innerHTML=`Nhập câu hỏi`;
+				// render loạt textarea để nhập câu hỏi
+				for (let i = 1; i <= spreadcount; i++) {
+					const textarea = document.createElement("textarea");
+					textarea.id = `${value}_q${i}`;
+					textarea.placeholder = `Câu hỏi ${i}`;
+					textarea.rows = 2;
+					resultDiv.appendChild(textarea);
+				}
+
+				// xử lý khi bấm Apply
+				applyBtn.addEventListener("click", () => {
+					const questions = {};
+					for (let i = 1; i <= spreadcount; i++) {
+						const textarea = document.getElementById(`${value}_q${i}`);
+						questions[i] = textarea.value.trim() || `Câu hỏi ${i}`;
+					}
+
+					currentSpread = {
+						id: value,
+						title: data.title,
+						details: data.details,
+						cnum: spreadcount,
+						img: data.img,
+						questions: questions
+					};
+
+					// cập nhật UI
+					document.querySelector(".title").textContent = data.title;
+					document.querySelector(".details").textContent = data.details;
+					const spreadImg = document.querySelector(".spreadimg");
+					if (spreadImg && data.img === "customize") {
+						spreadImg.classList.add("customize");
+						fixGridCellRatio();
+					}
+
+					// sau khi Apply thì thay textarea bằng danh sách câu hỏi
+					resultDiv.innerHTML = "";
+					for (let i = 1; i <= spreadcount; i++) {
+						const div = document.createElement("div");
+						div.id = `${value}_q${i}`;
+						div.textContent = `${i}. ${currentSpread.questions[i]}`;
+						resultDiv.appendChild(div);
+					}
+
+					// ẩn manualbox, hiện actionbox
+					document.querySelector(".manualbox").classList.add("hidden");
+					document.querySelector(".actionbox").classList.remove("hidden");
+				});
+			});
+		}
+		else if (value) {
+			document.querySelector("#spreadselect").classList.add("hidden");
+			document.querySelector(".actionbox").classList.remove("hidden");
+			spreadcount = data.cnum;
+			currentSpread = {
+				id: value,
+				title: data.title,
+				details: data.details,
+				cnum: data.cnum,
+				img: data.img,
+				questions: spreadquestions[value]
+			};
+
+			document.querySelector(".title").textContent = data.title;
+			document.querySelector(".details").textContent = data.details;
+			const spreadImg = document.querySelector(".spreadimg");
+
+			if (spreadImg && data.img === "customize") {
+				spreadImg.classList.add("customize");
+				fixGridCellRatio();
+			}
+			
+			const resultDiv = document.querySelector(".result");
+			resultDiv.innerHTML = "";
+
+			for (let i = 1; i <= spreadcount; i++) {
+				const div = document.createElement("div");
+				div.id = `${value}_q${i}`;
+				div.textContent = `${i}. ${currentSpread.questions[i] || `Câu hỏi ${i}`}`;
+				resultDiv.appendChild(div);
+			}
+		}
+	}
+
+	document.getElementById('draw').addEventListener('click', () => {
+		if (currentDraw <= spreadcount) {
+			let randomA;
+			do {
+				randomA = Math.floor(Math.random() * 86) + 1;
+			} while (usedValues.has(randomA));
+			usedValues.add(randomA);
+
+			const randomB = Math.floor(Math.random() * 2);
+			const side = randomB === 1 ? "upright" : "reversed";
+
+			const chosenCard  = cardInfo[randomA - 1];
+
+			numberOfData.push({
+				a: randomA,
+				b: randomB,
+				cardname: chosenCard .text,
+				cardimg: chosenCard .img,
+				side: side
+			});
+
+
+			// tạo id của input cần đổ
+			const inputId = `${currentSpread.id}_q${currentDraw}`;
+			const inputEl = document.getElementById(inputId);
+			const currentinput = inputEl.textContent;
+			
+			if (inputEl) {
+				inputEl.textContent = `${currentinput} => ${chosenCard.text} ${side}`;
+			}
+
+			const resultDiv = document.getElementById('card-wrapper');
+			
+			let imgClass = side === "reversed" ? "down" : "";
+			
+			resultDiv.innerHTML += `
+				<div id="card-${currentDraw}" class="cardbox ${currentSpread.id}" style="z-index:${currentDraw}">
+					<img src="${chosenCard.img}" alt="${chosenCard.text}" class="${imgClass}" title="${currentinput}">
+					<div class="num" id="num-${currentDraw}">${currentDraw}</div>
+					<div class="overlay">${currentinput}</div>
+				</div>
+			`;
+			fixCardBox();
+			attachCardEvents();
+			currentDraw++;
+		}
+	
+		if (currentDraw > spreadcount) {
+			document.getElementById('draw').disabled = true;
+			document.getElementById('clear').disabled = false;
+		}
+	});
+	document.getElementById('clear').addEventListener('click', () => {
+		// Reset tất cả trạng thái
+		numberOfData = []; // Mảng lưu các giá trị random {a, b}
+		usedValues = new Set(); // Tập hợp lưu các giá trị a đã được sử dụng
+		spreadcount = 0; // Tập hợp lưu các giá trị a đã được sử dụng
+		currentDraw = 1; // Tập hợp lưu các giá trị a đã được sử dụng
+		currentSpread = null; // Tập hợp lưu các giá trị a đã được sử dụng
+		document.getElementById('manual-input').value = "";
+
+
+		// Reset input và trạng thái các nút
+		const spreadInput = document.getElementById('spreadSelect');
+		
+		document.body.classList.add("portrait");
+		
+		document.querySelector(".title").innerHTML = "";
+		document.querySelector(".details").innerHTML = "";
+		document.querySelector(".result").innerHTML = "";
+		document.querySelector(".spreadimg").innerHTML = "";
+		document.getElementById("spreadselect").value='';
+		
+		document.querySelector(".actionbox").classList.add("hidden");
+		document.querySelector("#spreadselect").classList.remove("hidden");
+		
+		const customizedImgs = document.querySelectorAll('.spreadimg.customize');
+		// duyệt qua và bỏ class customize
+		customizedImgs.forEach(el => el.classList.remove('customize'));
+
+		document.getElementById('draw').disabled = false; // Vô hiệu hóa nút DRAW
+		document.getElementById('clear').disabled = true; // Vô hiệu hóa nút CLEAR
+		
+		updateOrientationClass();
+	});
+
+
+
+
+	function updateOrientationClass() {
+		// Xóa class portrait trước
+		document.body.classList.remove("portrait");
+
+		// Nếu cao hơn rộng thì thêm class portrait
+		if (window.innerHeight > window.innerWidth) {
+			document.body.classList.add("portrait");
+		}
+	}
+
+	// chạy khi load trang
+	updateOrientationClass();
+
+	
+	function fixCardBox() {
+		const parent = document.querySelector('.spreadimg'); // cha
+		if (!parent) return;
+
+		const parentWidth = parent.clientWidth;              // đo chiều rộng cha
+		const cardWidth = parentWidth * 0.14;                // 14% của cha
+		const cardHeight = (cardWidth * 12) / 7;             // height = 12/7 * width
+
+		document.querySelectorAll('.cardbox').forEach(box => {
+			box.style.width = cardWidth + 'px';
+			box.style.height = cardHeight + 'px';
+		});
+		document.querySelectorAll('.cardbox img').forEach(box => {
+			box.style.width = cardWidth + 'px';
+			box.style.height = cardHeight + 'px';
+		});
+	}
+
+	// chạy khi load
+	fixCardBox();
+
+	// chạy lại khi resize màn hình
+	window.addEventListener('resize', fixCardBox);
+
+	function attachCardEvents() {
+		
+	  document.querySelectorAll('.cardbox').forEach(card => {
+		card.addEventListener('click', () => {
+			const img = card.querySelector('img'); // lấy thẻ img bên trong card
+			const altText = img.alt; // lấy alt của ảnh
+			const found = cardInfo.find(c => c.text === altText);
+			
+			const result = document.querySelector('.spreadinfo'); // lấy phần tử .spreadinfo
+
+			if (result && result.classList.contains('noinfo')) {
+				document.querySelector(".spreadinfo").classList.remove("noinfo");
+				document.querySelector(".spreadinfo").innerHTML = tempResult;	
+				tempResult = "";
+				
+				
+			} else {
+				tempResult = document.querySelector(".spreadinfo").innerHTML;
+				document.querySelector(".spreadinfo").classList.add("noinfo");
+				document.querySelector(".title").innerHTML = altText;
+				
+				
+				if (found) {
+					document.querySelector(".details").innerHTML = found.feature;
+				} else {
+				alert("Không tìm thấy card trong data");
+				}
+
+				const details = img.classList.contains('down')
+					? cardDetails[altText][1] // nếu có class down → lấy phần tử thứ 2
+					: cardDetails[altText][0]; // nếu không → lấy phần tử thứ 1
+				document.querySelector(".result").innerHTML = details;	
+			}
+		});
+	  });
+	}
+
+	function fixGridCellRatio() {
+		const grid = document.querySelector('.customize');
+		if (!grid) return;
+
+		// Số cột và phần trăm mỗi cột theo CSS hiện tại
+		const columns = 7;
+		const colPercent = 14.5; // 14%
+
+		const gridWidth = grid.clientWidth;
+		const colWidth = (gridWidth * colPercent) / 100;      // chiều rộng 1 cột
+		const rowHeight = (colWidth * 12) / 7;                // height theo tỷ lệ 12:7
+
+		// Set chiều cao cho mỗi hàng grid (mỗi ô sẽ cao = rowHeight)
+		grid.style.setProperty('grid-auto-rows', `${rowHeight}px`);
+	}
+
+	// chạy khi load
+	fixGridCellRatio();
+
+	// chạy lại khi resize màn hình
+	window.addEventListener('resize', fixGridCellRatio);
+	function populateSpreadSelect() {
+		const select = document.getElementById("spreadselect");
+
+		// xoá hết option cũ (trừ option đầu tiên "Chọn phép trải")
+		select.innerHTML = '<option value="">Chọn phép trải</option>';
+
+		// duyệt qua mảng và thêm option
+		Spreaddata.forEach(item => {
+			const opt = document.createElement("option");
+			opt.value = item.Snum;
+			opt.textContent = item.title;
+			select.appendChild(opt);
+		});
+	}
+
+	// gọi hàm khi window load
+	window.addEventListener("load", populateSpreadSelect);
+
+</script>
+</body>
+</html>

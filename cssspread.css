@@ -1,0 +1,545 @@
+	body {
+		margin: 0; /* Loại bỏ khoảng cách mặc định */
+		padding: 0;
+		font-family: Mix Moonrise Mystic;
+		text-align: center;
+		font-size: 16px;
+		line-height: 24px;
+		box-sizing: border-box;
+	}
+	.potrait{
+		font-size: 12px;
+	}
+	.hidden {
+		display: none !important;
+	}
+	.invisible {
+	  visibility: hidden;     /* ẩn nhưng vẫn chiếm chỗ */
+	}
+	.down {
+		transform: rotate(180deg);
+	}
+	body:hover .invisible {
+	  visibility: visible;
+	}
+	.header{
+		display: flex;
+		width: 100vw;
+		height: 5vh;
+		line-height: 3vh;
+		text-align: center;
+		justify-content: center;
+		align-items: center;
+		background-color: rgb(246, 246, 246);
+		position: fixed;
+		top: 0;	
+	}
+	#spreadselect{
+		line-height: 30px;
+		padding: 0 2vw;
+		border-style: double;
+		display: inline-block;
+		text-align: center;
+		margin: 1vh 0.5vw 1vh 0.5vw;
+		border-color: rgb(246, 246, 246);
+	}
+	.headerinput{
+		width: 40vw;
+		height: 3vh;
+		border-color: rgb(246, 246, 246);
+		border-style: double;
+		display: inline-block;
+		text-align: center;
+		margin: 1vh 0.5vw 1vh 0.5vw;
+		font-size: 2vh;
+	}
+	.container{
+		display: flex;
+		margin-top: 5vh;	
+	}
+	.spreadinfo {
+		display: flex;
+		flex-direction: column;
+		min-height: 95vh;
+		width: 26vw;
+		margin: 0;
+		padding: 0 2vw;
+		text-align: justify;
+	}
+	.title{
+		font-size: 20px;
+		text-transform: uppercase;
+		font-weight: bold;
+		padding: 5px 0;
+	}
+	.details {
+		font-weight: bold;
+		line-height: 30px;
+	}
+	.result {
+		display: flex;
+		flex-flow: column;
+	}
+	.result div, .result textarea{
+		margin: 5px 0;
+		text-align: justify;
+	}
+	.spreadimg {
+		display: flex;
+		width: 70vw;
+		justify-content: center;
+	}
+
+	.cardbox {
+		position: relative;
+		border-color: rgb(240, 240, 240);
+		border-style: double;
+		display: flex;
+		flex-direction: column;
+		opacity: 0;
+	}
+	.spreadimg:hover .cardbox{
+		opacity: 0.25;
+	}
+	.cardbox:hover{
+		opacity: 1;
+	}
+	.cardbox img{
+		width: 100%;
+	}
+	.num {
+		position: absolute;
+		color: white;
+		background: rgba(255, 255, 255, 0.4);
+		padding: 5px;
+		align-self: flex-end;
+	}
+	.overlay {
+		position: absolute;
+		top: 0; left: 0;
+		width: 100%; height: 100%;
+		background: rgba(255, 255, 255, 0.4); /* nền mờ */
+		color: grey;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;              /* mặc định ẩn */
+		transition: opacity 0.3s;
+		z-index: -1;             /* mặc định ra sau */
+	}
+	.overlay.show {
+		opacity: 1;
+		z-index: 10;             /* đưa lên trên */
+	}
+	.customize {
+		display: grid;
+		grid-template-columns: repeat(7, 14%);
+		gap: 2px;
+	}
+	
+	.portrait .container {
+		flex-flow: column;
+	}
+	.portrait .spreadinfo {
+		width: 96vw;
+		min-height: auto !important;
+		display: block;
+		text-align: center;
+		padding-bottom: 5vw;
+	}
+	.portrait .spreadimg {
+		width: 96vw;
+		padding: 2vw;
+	}
+	
+	#card-1.s8 {grid-column: 3;grid-row: 2;margin-top: -90%;}
+	#card-2.s8 {grid-column: 4;grid-row: 1;}
+	#card-3.s8 {grid-column: 5;grid-row: 2;margin-top: -90%;}
+	#card-4.s8 {grid-column: 4;grid-row: 2;}
+	
+	#card-1.s10 {grid-column: 3;grid-row: 2;margin-top: -90%;}
+	#card-2.s10 {grid-column: 4;grid-row: 1;}
+	#card-3.s10 {grid-column: 5;grid-row: 2;margin-top: -90%;}
+	#card-4.s10 {grid-column: 4;grid-row: 2;}
+	
+	#card-1.s13{grid-column: 3;grid-row: 1;}
+	#card-2.s13{grid-column: 4;grid-row: 2;}
+	#card-3.s13{grid-column: 4;grid-row: 1;}
+	#card-4.s13{grid-column: 3;grid-row: 2;}
+
+	#card-1.s15{grid-column: 3;grid-row: 1;}
+	#card-2.s15{grid-column: 5;grid-row: 1;}
+	#card-3.s15{grid-column: 5;grid-row: 3;}
+	#card-4.s15{grid-column: 3;grid-row: 3;}
+	#card-5.s15{grid-column: 4;grid-row: 2;}
+
+	#card-1.s16{grid-column: 3;grid-row: 3;}
+	#card-2.s16{grid-column: 3;grid-row: 1;}
+	#card-3.s16{grid-column: 4;grid-row: 2;}
+	#card-4.s16{grid-column: 5;grid-row: 1;}
+	#card-5.s16{grid-column: 5;grid-row: 3;}
+
+	#card-3.s17{grid-column: 3;grid-row: 3;}
+	#card-4.s17{grid-column: 5;grid-row: 3;}
+	#card-1.s17{grid-column: 3;grid-row: 1;}
+	#card-2.s17{grid-column: 5;grid-row: 1;}
+	#card-5.s17{grid-column: 4;grid-row: 2;}
+
+	#card-1.s19{grid-column: 4;grid-row: 1;}
+	#card-2.s19{grid-column: 5;grid-row: 2;}
+	#card-3.s19{grid-column: 4;grid-row: 3;}
+	#card-4.s19{grid-column: 3;grid-row: 2;}
+	#card-5.s19{grid-column: 4;grid-row: 2;}
+
+	#card-1.s24{grid-column: 4;grid-row: 2;}
+	#card-2.s24{grid-column: 4;grid-row: 1;}
+	#card-3.s24{grid-column: 5;grid-row: 2;}
+	#card-4.s24{grid-column: 4;grid-row: 3;}
+	#card-5.s24{grid-column: 3;grid-row: 2;}
+
+	#card-1.s25{grid-column: 4;grid-row: 2;}
+	#card-2.s25{grid-column: 3;grid-row: 2;}
+	#card-3.s25{grid-column: 4;grid-row: 1;}
+	#card-4.s25{grid-column: 4;grid-row: 3;}
+	#card-5.s25{grid-column: 5;grid-row: 2;}
+
+	#card-1.s26{grid-column: 3;grid-row: 1;}
+	#card-2.s26{grid-column: 5;grid-row: 1;}
+	#card-3.s26{grid-column: 3;grid-row: 3;}
+	#card-4.s26{grid-column: 5;grid-row: 3;}
+	#card-5.s26{grid-column: 4;grid-row: 2;}
+
+	#card-1.s27{grid-column: 4;grid-row: 2;}
+	#card-2.s27{grid-column: 4;grid-row: 1;}
+	#card-3.s27{grid-column: 3;grid-row: 2;}
+	#card-4.s27{grid-column: 4;grid-row: 3;}
+	#card-5.s27{grid-column: 5;grid-row: 2;}
+
+	#card-1.s29{grid-column: 3;grid-row: 1;}
+	#card-2.s29{grid-column: 3;grid-row: 2;}
+	#card-3.s29{grid-column: 3;grid-row: 3;}
+	#card-4.s29{grid-column: 3;grid-row: 4;}
+	#card-5.s29{grid-column: 4;grid-row: 4;}
+	#card-6.s29{grid-column: 5;grid-row: 4;}
+
+	#card-1.s30{grid-column: 4;grid-row: 3;}
+	#card-2.s30{grid-column: 3;grid-row: 2;}
+	#card-3.s30{grid-column: 5;grid-row: 2;}
+	#card-4.s30{grid-column: 4;grid-row: 2;}
+	#card-5.s30{grid-column: 3;grid-row: 1;}
+	#card-6.s30{grid-column: 5;grid-row: 1;}
+
+	#card-1.s31{grid-column: 3;grid-row: 1;}
+	#card-2.s31{grid-column: 5;grid-row: 1;}
+	#card-3.s31{grid-column: 3;grid-row: 2;}
+	#card-4.s31{grid-column: 5;grid-row: 2;}
+	#card-5.s31{grid-column: 3;grid-row: 3;}
+	#card-6.s31{grid-column: 5;grid-row: 3;}
+
+	#card-1.s32{grid-column: 4;grid-row: 1;}
+	#card-2.s32{grid-column: 3;grid-row: 2;}
+	#card-3.s32{grid-column: 5;grid-row: 2;}
+	#card-4.s32{grid-column: 2;grid-row: 3;}
+	#card-5.s32{grid-column: 4;grid-row: 3;}
+	#card-6.s32{grid-column: 6;grid-row: 3;}
+
+	#card-1.s22{grid-column: 4;grid-row: 1;}
+	#card-2.s22{grid-column: 3;grid-row: 2;}
+	#card-3.s22{grid-column: 5;grid-row: 2;}
+	#card-4.s22{grid-column: 2;grid-row: 3;}
+	#card-5.s22{grid-column: 6;grid-row: 3;}
+
+	#card-1.s33{grid-column: 4;grid-row: 4;}
+	#card-2.s33{grid-column: 3;grid-row: 3;}
+	#card-3.s33{grid-column: 5;grid-row: 3;}
+	#card-4.s33{grid-column: 4;grid-row: 3;margin-top: -80%;}
+	#card-5.s33{grid-column: 3;grid-row: 2;}
+	#card-6.s33{grid-column: 5;grid-row: 2;}
+	#card-7.s33{grid-column: 4;grid-row: 1;}
+
+	#card-1.s34{grid-column: 3;grid-row: 4;}
+	#card-2.s34{grid-column: 5;grid-row: 4;}
+	#card-3.s34{grid-column: 4;grid-row: 3;}
+	#card-4.s34{grid-column: 3;grid-row: 2;}
+	#card-5.s34{grid-column: 4;grid-row: 2;}
+	#card-6.s34{grid-column: 5;grid-row: 2;}
+	#card-7.s34{grid-column: 4;grid-row: 1;}
+
+	#card-1.s35{grid-column: 4;grid-row: 3;}
+	#card-2.s35{grid-column: 4;grid-row: 2;}
+	#card-3.s35{grid-column: 4;grid-row: 1;}
+	#card-4.s35{grid-column: 3;grid-row: 2;}
+	#card-5.s35{grid-column: 2;grid-row: 2;}
+	#card-6.s35{grid-column: 5;grid-row: 2;}
+	#card-7.s35{grid-column: 6;grid-row: 2;}
+
+	#card-1.s36{grid-column: 3;grid-row: 1;}
+	#card-2.s36{grid-column: 4;grid-row: 1;}
+	#card-3.s36{grid-column: 5;grid-row: 1;}
+	#card-4.s36{grid-column: 3;grid-row: 2;}
+	#card-5.s36{grid-column: 4;grid-row: 2;}
+	#card-6.s36{grid-column: 5;grid-row: 2;}
+	#card-7.s36{grid-column: 6;grid-row: 2;margin-top: -80%;}
+
+	#card-1.s37{grid-column: 4;grid-row: 1;}
+	#card-2.s37{grid-column: 3;grid-row: 1;}
+	#card-3.s37{grid-column: 3;grid-row: 2;}
+	#card-4.s37{grid-column: 3;grid-row: 3;}
+	#card-5.s37{grid-column: 4;grid-row: 3;}
+	#card-6.s37{grid-column: 4;grid-row: 4;}
+	#card-7.s37{grid-column: 4;grid-row: 5;}
+	#card-8.s37{grid-column: 3;grid-row: 5;}
+
+	#card-1.s38{grid-column: 2;grid-row: 4;}
+	#card-2.s38{grid-column: 3;grid-row: 4;}
+	#card-3.s38{grid-column: 3;grid-row: 3;}
+	#card-4.s38{grid-column: 4;grid-row: 2;}
+	#card-5.s38{grid-column: 5;grid-row: 3;}
+	#card-6.s38{grid-column: 5;grid-row: 4;}
+	#card-7.s38{grid-column: 6;grid-row: 4;}
+	#card-8.s38{grid-column: 4;grid-row: 1;}
+
+	#card-1.s39{grid-column: 4;grid-row: 1;}
+	#card-2.s39{grid-column: 3;grid-row: 1;}
+	#card-3.s39{grid-column: 5;grid-row: 1;}
+	#card-4.s39{grid-column: 3;grid-row: 2;}
+	#card-5.s39{grid-column: 5;grid-row: 2;}
+	#card-6.s39{grid-column: 3;grid-row: 3;}
+	#card-7.s39{grid-column: 5;grid-row: 3;}
+	#card-8.s39{grid-column: 4;grid-row: 3;}
+
+	#card-1.s40{grid-column: 4;grid-row: 4;}
+	#card-2.s40{grid-column: 4;grid-row: 3;}
+	#card-3.s40{grid-column: 4;grid-row: 2;}
+	#card-4.s40{grid-column: 4;grid-row: 1;}
+	#card-5.s40{grid-column: 3;grid-row: 2;margin-left: -25%;margin-top: 150%;}
+	#card-6.s40{grid-column: 5;grid-row: 2;margin-left: 25%;margin-top: 150%;}
+	#card-7.s40{grid-column: 3;grid-row: 1;margin-left: -75%;margin-top: 150%;}
+	#card-8.s40{grid-column: 5;grid-row: 1;margin-left: 75%;margin-top: 150%;}
+
+	#card-1.s41{grid-column: 4;grid-row: 1;}
+	#card-2.s41{grid-column: 3;grid-row: 2;}
+	#card-3.s41{grid-column: 5;grid-row: 2;}
+	#card-4.s41{grid-column: 2;grid-row: 3;}
+	#card-5.s41{grid-column: 3;grid-row: 3;}
+	#card-6.s41{grid-column: 5;grid-row: 3;}
+	#card-7.s41{grid-column: 6;grid-row: 3;}
+	#card-8.s41{grid-column: 4;grid-row: 4;}
+
+	#card-1.s42{grid-column: 4;grid-row: 4;}
+	#card-2.s42{grid-column: 4;grid-row: 3;}
+	#card-3.s42{grid-column: 3;grid-row: 2;}
+	#card-4.s42{grid-column: 5;grid-row: 2;}
+	#card-5.s42{grid-column: 2;grid-row: 1;}
+	#card-6.s42{grid-column: 1;grid-row: 2;}
+	#card-7.s42{grid-column: 6;grid-row: 1;}
+	#card-8.s42{grid-column: 7;grid-row: 2;}
+
+	#card-1.s43{grid-column: 4;grid-row: 3;}
+	#card-2.s43{grid-column: 2;grid-row: 2;}
+	#card-3.s43{grid-column: 6;grid-row: 2;}
+	#card-4.s43{grid-column: 2;grid-row: 1;}
+	#card-5.s43{grid-column: 6;grid-row: 1;}
+	#card-6.s43{grid-column: 1;grid-row: 1;}
+	#card-9.s43{grid-column: 7;grid-row: 1;}
+	#card-8.s43{grid-column: 3;grid-row: 1;}
+	#card-7.s43{grid-column: 5;grid-row: 1;}
+
+	#card-1.s44{grid-column: 2;grid-row: 2;}
+	#card-2.s44{grid-column: 1;grid-row: 1;}
+	#card-3.s44{grid-column: 1;grid-row: 3;}
+	#card-4.s44{grid-column: 3;grid-row: 1;}
+	#card-5.s44{grid-column: 3;grid-row: 3;}
+	#card-6.s44{grid-column: 5;grid-row: 2;}
+	#card-7.s44{grid-column: 5;grid-row: 1;}
+	#card-8.s44{grid-column: 5;grid-row: 3;}
+	#card-9.s44{grid-column: 7;grid-row: 2;}
+
+	#card-1.s45{grid-column: 3;grid-row: 1;}
+	#card-2.s45{grid-column: 3;grid-row: 2;}
+	#card-3.s45{grid-column: 4;grid-row: 2;}
+	#card-4.s45{grid-column: 3;grid-row: 3;}
+	#card-5.s45{grid-column: 4;grid-row: 3;}
+	#card-6.s45{grid-column: 5;grid-row: 3;}
+	#card-7.s45{grid-column: 3;grid-row: 4;}
+	#card-8.s45{grid-column: 4;grid-row: 4;}
+	#card-9.s45{grid-column: 5;grid-row: 4;}
+	#card-10.s45{grid-column: 6;grid-row: 4;}
+
+	#card-1.s46{grid-column: 2;grid-row: 1;}
+	#card-2.s46{grid-column: 1;grid-row: 2;}
+	#card-3.s46{grid-column: 2;grid-row: 2;}
+	#card-4.s46{grid-column: 3;grid-row: 2;}
+	#card-5.s46{grid-column: 2;grid-row: 3;}
+	#card-6.s46{grid-column: 6;grid-row: 1;}
+	#card-7.s46{grid-column: 5;grid-row: 2;}
+	#card-8.s46{grid-column: 6;grid-row: 2;}
+	#card-9.s46{grid-column: 7;grid-row: 2;}
+	#card-10.s46{grid-column: 6;grid-row: 3;}
+
+	#card-1.s47{grid-column: 1;grid-row: 1;}
+	#card-2.s47{grid-column: 1;grid-row: 3;}
+	#card-3.s47{grid-column: 2;grid-row: 2;}
+	#card-4.s47{grid-column: 3;grid-row: 1;}
+	#card-5.s47{grid-column: 3;grid-row: 3;}
+	#card-6.s47{grid-column: 4;grid-row: 2;margin-left: 25%;}
+	#card-7.s47{grid-column: 5;grid-row: 2;margin-left: 25%;}
+	#card-8.s47{grid-column: 5;grid-row: 1;margin-left: -25%;}
+	#card-9.s47{grid-column: 5;grid-row: 3;margin-left: -25%;}
+	#card-10.s47{grid-column: 6;grid-row: 2;margin-left: 75%;}
+
+	#card-1.s48{grid-column: 1;grid-row: 2;}
+	#card-2.s48{grid-column: 2;grid-row: 2;}
+	#card-3.s48{grid-column: 3;grid-row: 1;margin-top: 90%;}
+	#card-4.s48{grid-column: 3;grid-row: 2;margin-top: 90%;}
+	#card-5.s48{grid-column: 4;grid-row: 2;}
+	#card-6.s48{grid-column: 5;grid-row: 1;margin-top: 90%;}
+	#card-7.s48{grid-column: 5;grid-row: 2;margin-top: 90%;}
+	#card-8.s48{grid-column: 6;grid-row: 1;}
+	#card-9.s48{grid-column: 6;grid-row: 2;}
+	#card-10.s48{grid-column: 6;grid-row: 3;}
+
+	#card-1.s49{grid-column: 3;grid-row: 2;margin-top: 100%;}
+	#card-2.s49{grid-column: 3;grid-row: 2;margin-top: 100%;transform: rotate(-60deg);}
+	#card-3.s49{grid-column: 2;grid-row: 2;margin-top: 100%;margin-left: -75%;}
+	#card-4.s49{grid-column: 4;grid-row: 2;margin-top: 100%;margin-left: 75%;}
+	#card-5.s49{grid-column: 3;grid-row: 1;}
+	#card-6.s49{grid-column: 3;grid-row: 4;}
+	#card-7.s49{grid-column: 7;grid-row: 1;}
+	#card-8.s49{grid-column: 7;grid-row: 2;}
+	#card-9.s49{grid-column: 7;grid-row: 3;}
+	#card-10.s49{grid-column: 7;grid-row: 4;}
+
+	#card-1.s50{grid-column: 1;grid-row: 1;margin-top: 75%;}
+	#card-2.s50{grid-column: 2;grid-row: 2;}
+	#card-3.s50{grid-column: 1;grid-row: 2;margin-top: 75%;}
+	#card-4.s50{grid-column: 3;grid-row: 2;margin-left: 50%;}
+	#card-5.s50{grid-column: 4;grid-row: 1;}
+	#card-7.s50{grid-column: 4;grid-row: 3;}
+	#card-6.s50{grid-column: 5;grid-row: 2;margin-left: -50%;}
+	#card-9.s50{grid-column: 6;grid-row: 2;}
+	#card-8.s50{grid-column: 7;grid-row: 1;margin-top: 75%;}
+	#card-10.s50{grid-column: 7;grid-row: 2;margin-top: 75%;}
+
+	#card-1.s51{grid-column: 3;grid-row: 3;}
+	#card-2.s51{grid-column: 3;grid-row: 2;}
+	#card-3.s51{grid-column: 3;grid-row: 1;}
+	#card-4.s51{grid-column: 4;grid-row: 3;}
+	#card-5.s51{grid-column: 4;grid-row: 2;}
+	#card-6.s51{grid-column: 4;grid-row: 1;}
+	#card-7.s51{grid-column: 5;grid-row: 3;}
+	#card-8.s51{grid-column: 5;grid-row: 2;}
+	#card-9.s51{grid-column: 5;grid-row: 1;}
+	#card-10.s51{grid-column: 6;grid-row: 3;}
+	#card-11.s51{grid-column: 6;grid-row: 2;}
+	#card-12.s51{grid-column: 6;grid-row: 1;}
+
+	#card-1.s52{grid-column: 2;grid-row: 3;margin-top: 75%;}
+	#card-2.s52{grid-column: 3;grid-row: 4;margin-top: -50%;}
+	#card-3.s52{grid-column: 4;grid-row: 4;}
+	#card-4.s52{grid-column: 5;grid-row: 4;margin-top: -50%;}
+	#card-5.s52{grid-column: 6;grid-row: 3;margin-top: 75%;}
+	#card-6.s52{grid-column: 7;grid-row: 3;margin-top: -90%;margin-left: -25%;}
+	#card-7.s52{grid-column: 6;grid-row: 2;margin-top: -75%;}
+	#card-8.s52{grid-column: 5;grid-row: 1;margin-top: 50%;}
+	#card-9.s52{grid-column: 4;grid-row: 1;}
+	#card-10.s52{grid-column: 3;grid-row: 1;margin-top: 50%;}
+	#card-11.s52{grid-column: 2;grid-row: 2;margin-top: -75%;}
+	#card-12.s52{grid-column: 1;grid-row: 3;margin-top: -90%;margin-left: 25%;}
+
+	#card-1.s53{grid-column: 2;grid-row: 3;margin-top: 75%;}
+	#card-2.s53{grid-column: 3;grid-row: 4;margin-top: -50%;}
+	#card-3.s53{grid-column: 4;grid-row: 4;}
+	#card-4.s53{grid-column: 5;grid-row: 4;margin-top: -50%;}
+	#card-5.s53{grid-column: 6;grid-row: 3;margin-top: 75%;}
+	#card-6.s53{grid-column: 7;grid-row: 3;margin-top: -90%;margin-left: -25%;}
+	#card-7.s53{grid-column: 6;grid-row: 2;margin-top: -75%;}
+	#card-8.s53{grid-column: 5;grid-row: 1;margin-top: 50%;}
+	#card-9.s53{grid-column: 4;grid-row: 1;}
+	#card-10.s53{grid-column: 3;grid-row: 1;margin-top: 50%;}
+	#card-11.s53{grid-column: 2;grid-row: 2;margin-top: -75%;}
+	#card-12.s53{grid-column: 1;grid-row: 3;margin-top: -90%;margin-left: 25%;}
+
+	#card-1.s54{grid-column: 4;grid-row: 2;margin-top: 90%;}
+	#card-2.s54{grid-column: 5;grid-row: 2;margin-top: -25%;}
+	#card-3.s54{grid-column: 6;grid-row: 2;margin-top: 90%;}
+	#card-4.s54{grid-column: 5;grid-row: 3;margin-top: 25%;}
+	#card-5.s54{grid-column: 4;grid-row: 4;}
+	#card-6.s54{grid-column: 3;grid-row: 3;margin-top: 25%;}
+	#card-7.s54{grid-column: 2;grid-row: 2;margin-top: 90%;}
+	#card-8.s54{grid-column: 3;grid-row: 2;margin-top: -25%;}
+	#card-9.s54{grid-column: 4;grid-row: 1;}
+	#card-10.s54{grid-column: 1;grid-row: 1;}
+	#card-11.s54{grid-column: 7;grid-row: 1;}
+	#card-12.s54{grid-column: 1;grid-row: 4;}
+	#card-13.s54{grid-column: 7;grid-row: 4;}
+
+	#card-1.s55{grid-column: 2;grid-row: 1;margin-left: -50%;}
+	#card-2.s55{grid-column: 3;grid-row: 1;margin-left: -50%;}
+	#card-3.s55{grid-column: 4;grid-row: 1;margin-left: -50%;}
+	#card-4.s55{grid-column: 5;grid-row: 1;margin-left: -50%;}
+	#card-5.s55{grid-column: 6;grid-row: 1;margin-left: -50%;}
+	#card-6.s55{grid-column: 7;grid-row: 1;margin-left: -50%;}
+	#card-7.s55{grid-column: 2;grid-row: 2;}
+	#card-8.s55{grid-column: 3;grid-row: 2;}
+	#card-9.s55{grid-column: 4;grid-row: 2;}
+	#card-10.s55{grid-column: 5;grid-row: 2;}
+	#card-11.s55{grid-column: 6;grid-row: 2;}
+	#card-12.s55{grid-column: 4;grid-row: 3;margin-left: -50%;}
+	#card-13.s55{grid-column: 5;grid-row: 3;margin-left: -50%;}
+	#card-14.s55{grid-column: 4;grid-row: 4;}
+
+	#card-1.s56{grid-column: 1;grid-row: 1;}
+	#card-2.s56{grid-column: 1;grid-row: 2;}
+	#card-3.s56{grid-column: 2;grid-row: 2;}
+	#card-4.s56{grid-column: 3;grid-row: 2;}
+	#card-5.s56{grid-column: 4;grid-row: 2;}
+	#card-6.s56{grid-column: 5;grid-row: 2;}
+	#card-7.s56{grid-column: 6;grid-row: 2;}
+	#card-8.s56{grid-column: 7;grid-row: 2;}
+	#card-9.s56{grid-column: 1;grid-row: 3;}
+	#card-10.s56{grid-column: 2;grid-row: 3;}
+	#card-11.s56{grid-column: 3;grid-row: 3;}
+	#card-12.s56{grid-column: 4;grid-row: 3;}
+	#card-13.s56{grid-column: 5;grid-row: 3;}
+	#card-14.s56{grid-column: 6;grid-row: 3;}
+	#card-15.s56{grid-column: 7;grid-row: 3;}
+	#card-16.s56{grid-column: 7;grid-row: 1;}
+
+	#card-1.s57{grid-column: 1;grid-row: 1;}
+	#card-2.s57{grid-column: 1;grid-row: 2;}
+	#card-3.s57{grid-column: 2;grid-row: 2;}
+	#card-4.s57{grid-column: 3;grid-row: 2;}
+	#card-5.s57{grid-column: 4;grid-row: 2;}
+	#card-6.s57{grid-column: 5;grid-row: 2;}
+	#card-7.s57{grid-column: 6;grid-row: 2;}
+	#card-8.s57{grid-column: 7;grid-row: 2;}
+	#card-9.s57{grid-column: 1;grid-row: 3;}
+	#card-10.s57{grid-column: 2;grid-row: 3;}
+	#card-11.s57{grid-column: 3;grid-row: 3;}
+	#card-12.s57{grid-column: 4;grid-row: 3;}
+	#card-13.s57{grid-column: 5;grid-row: 3;}
+	#card-14.s57{grid-column: 6;grid-row: 3;}
+	#card-15.s57{grid-column: 7;grid-row: 3;}
+	#card-16.s57{grid-column: 7;grid-row: 1;}
+	
+	#card-1.s57{grid-column: 1;grid-row: 1;margin-top: 50%;}
+	#card-2.s57{grid-column: 1;grid-row: 1;}
+	#card-3.s57{grid-column: 4;grid-row: 2;}
+	#card-4.s57{grid-column: 3;grid-row: 1;margin-top: 50%;}
+	#card-5.s57{grid-column: 4;grid-row: 1;}
+	#card-6.s57{grid-column: 5;grid-row: 1;margin-top: 50%;}
+	#card-7.s57{grid-column: 5;grid-row: 3;margin-top: -90%;}
+	#card-8.s57{grid-column: 6;grid-row: 2;margin-top: -75%;}
+	#card-9.s57{grid-column: 7;grid-row: 3;margin-top: -90%;margin-left: -25%;}
+	#card-10.s57{grid-column: 6;grid-row: 3;margin-top: 75%;}	
+	#card-11.s57{grid-column: 4;grid-row: 3;}
+	#card-12.s57{grid-column: 5;grid-row: 4;margin-top: -50%;}
+	#card-13.s57{grid-column: 4;grid-row: 4;}
+	#card-14.s57{grid-column: 3;grid-row: 4;margin-top: -50%;}	
+	#card-15.s57{grid-column: 3;grid-row: 3;margin-top: -90%;}
+	#card-16.s57{grid-column: 2;grid-row: 3;margin-top: 75%;}
+	#card-17.s57{grid-column: 1;grid-row: 3;margin-top: -90%;margin-left: 25%;}
+	#card-18.s57{grid-column: 2;grid-row: 2;margin-top: -75%;}
+	#card-19.s57{grid-column: 7;grid-row: 1;margin-top: 50%;}
+	#card-20.s57{grid-column: 7;grid-row: 1;}
