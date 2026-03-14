@@ -101,7 +101,7 @@
 	.spreadimg:hover .cardbox{
 		opacity: 0.25;
 	}
-	.cardbox:hover{
+	.spreadimg:hover .cardbox:hover,.portrait .cardbox{
 		opacity: 1;
 	}
 	.cardbox img{
